@@ -535,63 +535,6 @@ const projects = [
     },
 
     {
-        id: "jelly-lab",
-        title: "Stylized Jelly Lab",
-        subtitle: "Unreal Engine 5.8 · 머티리얼 연구",
-        tags: ["Unreal", "Tech Art"],
-        status: "",
-        role: "테크니컬 아트",
-        period: "2026.11.05 – 11.07",
-        team: "개인 프로젝트",
-        engine: "Unreal Engine 5.8.4",
-        tools: ["Material Graph", "Substance 3D Painter", "HLSL", "Python"],
-        summary:
-            "스타일라이즈드 젤리 머티리얼과 셰이딩, Substance Painter 연동 파이프라인을 3일 동안 v0부터 v11까지 고쳐 나간 연구입니다. 아래 결과는 모두 같은 마스터 머티리얼에서 슬라이더 값만 바꾼 것입니다.",
-        stats: [
-            { value: "441", label: "마스터 머티리얼 노드 (파라미터 65개)" },
-            { value: "8", label: "머티리얼 인스턴스 프리셋" },
-            { value: "20", label: "게임용 경량판 노드 (파라미터 9개)" },
-            { value: "12", label: "머티리얼 버전 (v0 → v11)" }
-        ],
-        images: ["00.jpg", "01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg"],
-        grid: true,
-        captions: ["⑦ 통합", "① 단색", "② 두께", "③ 투과", "④ 다색 빛", "⑤ 그림체", "⑥ 붓질 + 유화", "⑧ 속 글리터"],
-        links: [
-            { label: "GitHub", url: "https://github.com/JiwonEnv/UE5-Stylized-Jelly-Lab" },
-            { label: "Wiki", url: "https://github.com/JiwonEnv/UE5-Stylized-Jelly-Lab/wiki" }
-        ],
-        sections: [
-            {
-                title: "젤리는 4층으로",
-                body: "색 → 두께 → 투명 → 반짝임 4층을 쌓고, 림·그라데이션·붓질·별은 모두 ‘효과 자리(0~1 마스크) × 색 → 더하기’라는 같은 방식으로 얹었습니다. 441개 노드도 Texture Sample·Multiply·Add·Lerp·Power 다섯 가지의 반복입니다.",
-                image: "c1.jpg"
-            },
-            {
-                title: "플라스틱처럼 보이던 문제 · 두께",
-                body: "첫 결과(단색 + 투명도)가 플라스틱처럼 보인 원인은 두께 정보가 없었기 때문이었습니다. Painter의 Thickness 베이크가 비어 있어 메시 형태(SDF)에서 두께를 직접 계산했고, Mask.R에 담아 두꺼울수록 색이 진해지게 했습니다."
-            },
-            {
-                title: "창백함과 각진 실루엣",
-                body: "일반 반투명에서는 젤리가 창백하고 뿌옇게 보였습니다. 셰이딩 모델을 Thin Translucent로 바꿔 뒤 배경이 젤리 색으로 물들게 했습니다.",
-                points: [
-                    "반투명 + Nanite로 거친 대체 메시가 쓰여 각져 보임 → Nanite 끔",
-                    "모래 같은 표면 → Painter의 빈 Normal 메시 맵 제거 후 재출력",
-                    "빨강이 회색빛으로 바램 → 투과 0.45 · 불투명도 0.85로 복구"
-                ]
-            },
-            {
-                title: "그림체와 유화 필터",
-                body: "셀 3톤과 붓 자국 단위 색 면에 Kuwahara 유화 필터(HLSL Custom 노드 포스트 프로세스)를 더하고, 커스텀 스텐실로 젤리에만 걸었습니다. 계산값이 범위를 벗어나 생긴 초록 NaN 얼룩은 Saturate로 막고, 눈·코가 뭉개지지 않게 필터 반경을 6에서 4로 줄였습니다.",
-                image: "c2.jpg"
-            },
-            {
-                title: "비용 측정과 게임용 경량판",
-                body: "빈 Thin Translucent 머티리얼이 이미 픽셀 셰이더 명령어 1,897개라는 기준을 먼저 쟀습니다. 마스터(2,455)에서 젤리 효과가 더한 몫은 약 560(+30%), 게임용 경량판(1,921)은 +24입니다. 정적 추정치라서 실제 비용은 stat gpu·ProfileGPU·Shader Complexity로 판단합니다."
-            }
-        ]
-    },
-
-    {
         id: "unity-jelly-lab",
         title: "Jelly Shader Lab · Unity",
         subtitle: "Unity 6 URP · HLSL 스타일라이즈드 젤리 셰이더 연구",
