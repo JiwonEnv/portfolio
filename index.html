@@ -3,242 +3,169 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Jiwon Lee | 3D Environment Artist</title>
-
+    <meta name="description" content="이지원 · 3D Environment Artist 포트폴리오. Unity · Unreal Engine 환경 아트와 테크니컬 아트.">
+    <meta property="og:title" content="Jiwon Lee | 3D Environment Artist">
+    <meta property="og:description" content="Unity · Unreal Engine 환경 아트와 테크니컬 아트 포트폴리오">
+    <meta property="og:image" content="https://jiwonenv.github.io/portfolio/images/gothic-chapel/00.jpg">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header class="site-header">
-    <a class="logo" href="#home">JIWON LEE</a>
-
+<header class="site-header" data-solid-on-scroll>
+    <a class="logo" href="index.html">JIWON LEE<span>ENVIRONMENT ARTIST</span></a>
     <nav>
+        <a href="#work">Work</a>
         <a href="#about">About</a>
-        <a href="#resume">Resume</a>
-        <a href="#projects">Work</a>
+        <a href="resume.html">Resume</a>
         <a href="#contact">Contact</a>
     </nav>
 </header>
 
 <main>
 
-    <!-- 대표 영역 -->
-    <section id="home" class="hero">
+    <!-- 대표 이미지 -->
+    <section class="hero">
+        <img src="images/gothic-chapel/00.jpg" alt="Ruined Gothic Chapel · Unreal Engine 5">
 
-        <div class="hero-image placeholder-image">
-            <span>HERO IMAGE</span>
-        </div>
-
-        <div class="hero-overlay"></div>
-
-        <div class="hero-content">
-            <p class="hero-name">JIWON LEE</p>
-
-            <h1>3D ENVIRONMENT ARTIST</h1>
-
-            <p class="hero-description">
-                Stylized environments · Modular workflows · Real-time world building
+        <div class="hero-content wrap">
+            <h1>JIWON LEE</h1>
+            <p class="role">3D Environment Artist</p>
+            <p class="tagline">
+                플레이 경험을 고려한 게임 환경을 만들고,<br>
+                반복 작업은 재사용 가능한 시스템으로 바꿉니다.
             </p>
         </div>
 
-        <a class="hero-button" href="#projects">
-            VIEW PROJECTS →
-        </a>
+        <p class="hero-credit">
+            <a href="project.html?id=gothic-chapel">Ruined Gothic Chapel</a><br>
+            Unreal Engine 5.6
+        </p>
 
     </section>
+
+
+    <!-- 작업 그리드 -->
+    <section id="work" class="section">
+        <div class="wrap">
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">Portfolio</p>
+                    <h2>Selected Work</h2>
+                </div>
+
+                <div class="filters" data-filters>
+                    <button class="on" data-filter="all">All</button>
+                    <button data-filter="Unreal">Unreal</button>
+                    <button data-filter="Unity">Unity</button>
+                    <button data-filter="Tech Art">Tech Art</button>
+                    <button data-filter="Team">Team</button>
+                </div>
+            </div>
+
+            <div class="grid" data-project-grid></div>
+        </div>
+    </section>
+
 
     <!-- 소개 -->
-    <section id="about" class="about section">
-
-        <div class="section-heading">
-            <p>PROFILE</p>
-            <h2>ABOUT</h2>
-        </div>
-
-        <div class="about-content">
-
-            <div class="about-symbol">
-                JL
-            </div>
+    <section id="about" class="section">
+        <div class="wrap about" style="padding-top: 90px;">
 
             <div class="about-text">
-                <h3>플레이 경험을 고려한 게임 환경을 제작합니다.</h3>
+                <p class="eyebrow">About</p>
+                <h2>공간의 이야기를 설계하고,<br>제작 과정을 시스템으로 만듭니다.</h2>
 
                 <p>
-                    스타일라이즈드 환경 제작을 중심으로 모델링, 텍스처링,
-                    머티리얼 제작, 레벨 배치, 라이팅 및 최적화 과정을 수행합니다.
+                    스타일라이즈드부터 PBR 기반의 사실적인 환경까지, 프로젝트의 아트 방향에 맞춰
+                    모델링, 텍스처링, 머티리얼, 레벨 배치, 라이팅과 최적화까지 배경 제작 전 과정을 수행합니다.
                 </p>
-
                 <p>
-                    모듈러 에셋과 재사용 가능한 제작 시스템을 활용하여
-                    일관된 비주얼과 효율적인 환경 제작 파이프라인을 설계합니다.
+                    반복되는 작업은 모듈러 에셋, Shader Graph, ScriptableObject 프리셋,
+                    절차적 생성 같은 재사용 가능한 구조로 바꾸고,
+                    그 과정을 GitHub와 Notion에 기록합니다.
+                </p>
+                <p>
+                    한국예술종합학교 멀티미디어영상과를 졸업했고,
+                    VR·XR 콘텐츠 회사에서 약 1년간 실무를 경험했습니다.
                 </p>
 
-                <ul class="skill-list">
-                    <li>Blender</li>
-                    <li>3ds Max</li>
-                    <li>ZBrush</li>
-                    <li>Substance Painter</li>
-                    <li>Substance Designer</li>
-                    <li>Unity</li>
-                    <li>Unreal</li>
-                </ul>
+                <div class="btn-row">
+                    <a class="btn primary" href="documents/이지원_게임배경모델러_입사지원서.pdf" download>입사지원서 PDF ↓</a>
+                    <a class="btn" href="resume.html">이력 전체 보기 →</a>
+                </div>
+            </div>
 
-               <div class="document-downloads">
-
-    <a
-        class="outline-button"
-        href="documents/이지원_게임배경모델러_입사지원서.pdf"
-        download
-    >
-        입사지원서 다운로드 ↓
-    </a>
-
-    <span class="outline-button document-download-disabled">
-        포트폴리오 다운로드 준비 중
-    </span>
-
-</div>
+            <div>
+                <p class="subhead">Tools</p>
+                <div class="skills">
+                    <div class="skill"><b>Unity</b><span>URP 씬 구성, Shader Graph, 라이팅·후처리·프리팹 통합</span></div>
+                    <div class="skill"><b>Unreal Engine 5</b><span>모듈 조립, Nanite·LOD 최적화, PCG, 머티리얼</span></div>
+                    <div class="skill"><b>Blender</b><span>환경 에셋 모델링, UV·피벗 설정, 로우폴리·모듈</span></div>
+                    <div class="skill"><b>3ds Max</b><span>환경 모듈 모델링, UV·피벗 정리, 버텍스 컬러</span></div>
+                    <div class="skill"><b>ZBrush</b><span>하이폴리 스컬핑, 트림 시트 디테일, 메시 최적화</span></div>
+                    <div class="skill"><b>Maya</b><span>3D 모델링, UV 정리, 기본 리깅·애니메이션</span></div>
+                    <div class="skill"><b>Substance Painter</b><span>PBR 텍스처링, 베이크, 트림 시트·고유 에셋</span></div>
+                    <div class="skill"><b>Substance Designer</b><span>절차적 타일링 머티리얼, 재질 노드 설계</span></div>
+                    <div class="skill"><b>Photoshop · Illustrator</b><span>아틀라스·마스크 편집, 간판·로고 벡터</span></div>
+                    <div class="skill"><b>Premiere · After Effects</b><span>쇼릴·플레이 영상 편집, 모션 그래픽</span></div>
+                    <div class="skill"><b>Git · SVN</b><span>브랜치 협업, Git LFS, 커밋 규칙</span></div>
+                    <div class="skill"><b>C# · HLSL</b><span>환경 툴·생성기 스크립트, 커스텀 셰이더</span></div>
+                </div>
             </div>
 
         </div>
     </section>
 
 
-     <!-- 이력 -->
-    <section id="resume" class="resume section">
-    
-        <div class="section-heading">
-            <p>Experience</p>
-            <h2>이력</h2>
+    <!-- 경력 요약 -->
+    <section class="section" style="padding-top: 0;">
+        <div class="wrap exp-grid">
+            <div>
+                <p class="subhead">Experience</p>
+                <ul class="timeline">
+                    <li><time>2025.12 – 2026.08</time><b>MBC KDT 게임 콘텐츠 제작 과정</b><em>교육</em></li>
+                    <li><time>2022 – 2024</time><b>VR·XR 콘텐츠 회사 근무 (약 1년)</b><em>회사</em></li>
+                    <li><time>2023.10 – 2023.12</time><b>방송영상과 졸업작품 미술감독</b><em>학교</em></li>
+                    <li><time>2020.10 – 2020.12</time><b>TikTok 연계 산학협력 미술감독</b><em>학교</em></li>
+                    <li><time>2019.06 – 2021.01</time><b>광고·웹드라마 촬영 미술 참여</b><em>외부</em></li>
+                </ul>
+            </div>
+            <div>
+                <p class="subhead">Education</p>
+                <ul class="timeline">
+                    <li><time>2018 – 2025.02</time><b>한국예술종합학교 멀티미디어영상과</b><em>졸업</em></li>
+                    <li><time>2017</time><b>서울여자대학교 현대미술과</b><em>중퇴</em></li>
+                </ul>
+            </div>
         </div>
-    
-        <div class="resume-box">
-    
-            <p>
-                학력과 실무 경력, 학교 작업 및 외부 활동을 확인할 수 있습니다.
-            </p>
-    
-            <a class="outline-button" href="resume.html">
-                이력 보기 →
-            </a>
-    
-        </div>
-    
     </section>
-
-    <!-- 대표 프로젝트 -->
-<section id="projects" class="projects section">
-
-    <div class="section-heading">
-        <p>PORTFOLIO</p>
-        <h2>SELECTED WORK</h2>
-    </div>
-
-    <!-- 대표 프로젝트가 자동으로 들어가는 영역 -->
-    <div
-        class="project-grid"
-        data-project-list="featured"
-    ></div>
-
-    <!-- 전체 프로젝트 페이지 이동 버튼 -->
-    <div class="project-list-action">
-
-        <a
-            class="outline-button"
-            href="work.html"
-        >
-            전체 프로젝트 보기 →
-        </a>
-
-    </div>
-
-</section>
 
 
     <!-- 연락처 -->
-    <section id="contact" class="contact section">
+    <section id="contact" class="contact">
+        <div class="wrap">
+            <p class="eyebrow">Contact</p>
+            <h2>LET'S BUILD<br>A WORLD.</h2>
+            <a class="mail" href="mailto:ljw4816@naver.com">ljw4816@naver.com</a>
 
-        <p class="contact-label">CONTACT</p>
-
-        <h2>LET'S CREATE A WORLD.</h2>
-
-        <p>
-            프로젝트 및 채용 관련 문의는 이메일로 연락해 주세요.
-        </p>
-
-        <a
-    class="email-link"
-    href="mailto:ljw4816@naver.com"
->
-    ljw4816@naver.com
-</a>
-
-       <div class="social-links">
-
-    <a
-        href="https://leejiwon.notion.site/3b110d86fdd580a982d1da7cafaaef46?v=3b110d86fdd58021b322000c36af272a&source=copy_link"
-        target="_blank"
-        rel="noopener noreferrer"
-    >
-        Notion
-    </a>
-
-    <a
-        href="https://github.com/JiwonEnv"
-        target="_blank"
-        rel="noopener noreferrer"
-    >
-        GitHub
-    </a>
-
-    <a
-        href="https://www.artstation.com/leejiwon_karts"
-        target="_blank"
-        rel="noopener noreferrer"
-    >
-        ArtStation
-    </a>
-
-    <a
-        href="https://sketchfab.com/leejiwon"
-        target="_blank"
-        rel="noopener noreferrer"
-    >
-        Sketchfab
-    </a>
-
-    <a
-        href="https://blog.naver.com/ljw4816"
-        target="_blank"
-        rel="noopener noreferrer"
-    >
-        Blog
-    </a>
-
-    <a
-        href="https://www.youtube.com/@GameEnv_Jiwon"
-        target="_blank"
-        rel="noopener noreferrer"
-    >
-        YouTube
-    </a>
-
-</div>
-
+            <div class="socials">
+                <a href="https://leejiwon.notion.site/3b110d86fdd580a982d1da7cafaaef46" target="_blank" rel="noopener">Notion</a>
+                <a href="https://github.com/JiwonEnv" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.artstation.com/leejiwon_karts" target="_blank" rel="noopener">ArtStation</a>
+                <a href="https://sketchfab.com/leejiwon" target="_blank" rel="noopener">Sketchfab</a>
+                <a href="https://blog.naver.com/ljw4816" target="_blank" rel="noopener">Blog</a>
+                <a href="https://www.youtube.com/@GameEnv_Jiwon" target="_blank" rel="noopener">YouTube</a>
+            </div>
+        </div>
     </section>
 
 </main>
 
-
-<footer>
-    <p>© 2026 Jiwon Lee. All rights reserved.</p>
-</footer>
+<footer>© 2026 Jiwon Lee. All rights reserved.</footer>
 
 <script src="projects-data.js"></script>
 <script src="projects.js"></script>
-
 </body>
 </html>
