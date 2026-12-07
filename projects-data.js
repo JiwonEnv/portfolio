@@ -12,6 +12,9 @@ images    : images/<id>/ 안의 파일 이름. 첫 번째가 대표 이미지입
 tags      : 필터 버튼에 쓰입니다. Unreal / Unity / Tech Art / Team / 2D
 status    : 진행 중인 프로젝트면 "진행 중" 같은 문구를 넣습니다. 없으면 "".
 sections  : 케이스 스터디 영역. { title, body, points[], image } 순서대로 보입니다.
+            image 는 파일 하나 또는 ["a.mp4", "b.mp4"] 처럼 배열 (배열이면 나란히 놓임).
+영상      : images 나 sections 의 image 에 .mp4 / .webm 파일을 쓰면 소리 없이 자동 반복 재생됩니다.
+            긴 영상은 유튜브에 올리고 video 에 embed 주소를 넣습니다.
 */
 
 const NOTION = (id) => `https://leejiwon.notion.site/${id}`;
@@ -417,6 +420,71 @@ const projects = [
                     "다색 빛 · 3색 그라데이션, 2색 림 라이트, 박막 무지개빛",
                     "그림체 · 셀 3톤, 붓 자국 단위 색 면, Kuwahara 유화 필터 (스텐실로 젤리에만)",
                     "게임용 경량판 · 노드 20개 · 파라미터 9개"
+                ]
+            }
+        ]
+    },
+
+    {
+        id: "unity-jelly-lab",
+        title: "Jelly Shader Lab · Unity",
+        subtitle: "Unity 6 URP · HLSL 스타일라이즈드 젤리 셰이더 연구",
+        tags: ["Unity", "Tech Art"],
+        status: "",
+        role: "테크니컬 아트",
+        period: "2026.11",
+        team: "개인 프로젝트",
+        engine: "Unity 6 (6000.3.9f1) · URP 17.3 Forward+",
+        tools: ["HLSL", "C#", "URP", "Custom ShaderGUI", "ScriptableObject", "Git LFS"],
+        summary:
+            "셰이더 그래프 없이 HLSL로 직접 작성한 스타일라이즈드 젤리 셰이더를 v1부터 Final까지 다듬은 연구입니다. 두께 흡수, 투과, Oklab 색, 속 글리터, 글래스모피즘, 툰 셰이딩 등 효과 10개를 레이어로 쌓고, C# 스프링 기반의 말랑한 정점 변형을 실험했습니다.",
+        images: ["00.jpg", "01.jpg", "02.jpg", "06.jpg"],
+        captions: [
+            "StylizedJellyURP_Final · Pink Bunny",
+            "같은 머티리얼에서 효과를 하나씩 켠 순서 · 전부 끔 → 그라디언트 → 두께 흡수 → 투과 → 툰 → 유리 비침 → 속 글리터 → 림·아웃라인",
+            "머티리얼 하나 + 색 세트 파일 하나로 만든 6가지 색 (JellyColorPalette · MaterialPropertyBlock)",
+            "출렁임 포즈 · 기본 / 착지 squash / 점프 stretch / 흔들림 / 충돌 덴트"
+        ],
+        links: [
+            { label: "GitHub", url: "https://github.com/JiwonEnv/Unity6-Jelly-Lab" },
+            { label: "셰이더 가이드", url: "https://github.com/JiwonEnv/Unity6-Jelly-Lab/blob/main/Docs/JellyShaderGuide.ko.md" },
+            { label: "개발 노트", url: "https://github.com/JiwonEnv/Unity6-Jelly-Lab/blob/main/Docs/%EA%B0%9C%EB%B0%9C%EB%85%B8%ED%8A%B8.ko.md" }
+        ],
+        sections: [
+            {
+                title: "효과 레이어 구조",
+                body: "한 패스의 프래그먼트 셰이더 안에서 효과 10개가 순서대로 쌓입니다. 모든 레이어는 머티리얼 토글로 켜고 끌 수 있고, 버전별 셰이더와 머티리얼을 남겨 JellyStudio에서 바로 비교합니다.",
+                image: "03.jpg",
+                points: [
+                    "몸통: Oklab 그라디언트 · 두께 흡수",
+                    "빛: 표면 반사 · 서브서피스 투과 · 툰 셰이딩 (표면 직접광만 계단으로)",
+                    "속: 글래스모피즘 · 내부 굴절 · 6개 깊이의 속 글리터",
+                    "가장자리: 듀얼 림 · 픽셀 단위 인버티드 헐 아웃라인"
+                ]
+            },
+            {
+                title: "두께 맵 없이 두께 표현",
+                body: "시선 각도(N·V)와 높이로 두께를 추정하고 Beer–Lambert 지수 곡선으로 흡수색을 계산합니다. 지수를 그대로 노출하지 않고 '얇은 가장자리 폭' 파라미터로 바꿔 조절을 예측 가능하게 만들었습니다.",
+                image: "04.jpg"
+            },
+            {
+                title: "속 글리터 · 고정 하이라이트",
+                body: "반짝이를 표면에 찍으면 스티커처럼 붙어 보여서, 몸 안 6개 깊이의 3D 셀에 랜덤 기울기의 거울 조각을 배치했습니다. 깊이마다 시차가 생기고 깊을수록 흡수로 흐려집니다. 하이라이트는 카메라에 붙은 가상 광원을 써서 조명을 모두 꺼도 일러스트처럼 같은 자리에 남습니다.",
+                image: ["glitter.mp4", "highlight.mp4"]
+            },
+            {
+                title: "Oklab으로 색 섞기",
+                body: "RGB 보간은 중간이 회색으로 빠지고, HSV 색상환 회전은 두 색이 거의 반대일 때 몸을 가로지르는 경계선이 생겼습니다. v7부터 Oklab 직선 보간과 채도 보정으로 바꿔, 새 색 세트를 만들 때 셰이더를 의식하지 않아도 되게 했습니다.",
+                image: "05.jpg"
+            },
+            {
+                title: "출렁임 · 정점 변형",
+                body: "소프트바디 대신 역할을 나눴습니다. 충돌은 캡슐, 출렁임은 C# 감쇠 스프링 몇 개, 모양은 GPU 정점 셰이더가 맡습니다. ShadowCaster·DepthOnly 패스도 직접 작성해 그림자와 외곽선까지 같은 모양으로 변형됩니다.",
+                image: "landing.mp4",
+                points: [
+                    "부피 보존 squash·stretch, 착지 퍼짐, 충돌 덴트",
+                    "기울기를 높이의 제곱만큼 줘서 막대처럼 기울지 않고 휘어지게",
+                    "런타임에는 머티리얼 복사본과 MaterialPropertyBlock을 써서 에셋 값 보존"
                 ]
             }
         ]

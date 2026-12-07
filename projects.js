@@ -10,6 +10,12 @@ const esc = (s = "") =>
 
 const img = (p, file) => `images/${p.id}/${file}`;
 
+/* .mp4 / .webm 은 소리 없이 자동 반복 재생되는 영상으로, 나머지는 이미지로 그립니다 */
+const isVideo = (file = "") => /\.(mp4|webm)$/i.test(file);
+const media = (src, alt = "", lazy = true) => isVideo(src)
+    ? `<video src="${src}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(alt)}"></video>`
+    : `<img src="${src}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ""}>`;
+
 
 /* 스크롤하면 상단 메뉴에 배경 */
 function initHeader() {
@@ -30,7 +36,7 @@ function renderGrid() {
 
     grid.innerHTML = projects.map((p, i) => `
         <a class="card${i === 0 ? " big" : ""}" href="project.html?id=${p.id}" data-tags="${esc(p.tags.join(","))}">
-            <img src="${i === 0 ? img(p, p.images[0]) : img(p, "thumb.jpg")}" alt="${esc(p.title)}" loading="lazy">
+            ${media(i === 0 ? img(p, p.images[0]) : img(p, "thumb.jpg"), p.title)}
             ${p.status ? `<span class="badge">${esc(p.status.split("·")[0].trim())}</span>` : ""}
             <div class="info">
                 <h3>${esc(p.title)}</h3>
@@ -77,10 +83,17 @@ function renderProject() {
         const n = p.images.indexOf(file);
         return `
             <figure class="shot" data-lightbox="${img(p, file)}" data-caption="${esc(caps[n] || "")}">
-                <img src="${img(p, file)}" alt="${esc(caps[n] || p.title)}" loading="lazy">
+                ${media(img(p, file), caps[n] || p.title)}
                 ${caps[n] ? `<figcaption>${esc(caps[n])}</figcaption>` : ""}
             </figure>`;
     }).join("");
+
+    // section.image 는 파일 하나 또는 배열 (배열이면 나란히 놓입니다)
+    const sectionMedia = (s) => {
+        const files = [].concat(s.image);
+        return `<div class="media${files.length > 1 ? " multi" : ""}">${files.map((f) =>
+            `<div data-lightbox="${img(p, f)}" data-caption="${esc(s.title)}">${media(img(p, f), s.title)}</div>`).join("")}</div>`;
+    };
 
     const sections = (p.sections || []).map((s, i) => `
         <article class="case-item">
@@ -91,7 +104,7 @@ function renderProject() {
             </div>
             <div>
                 ${s.image
-                    ? `<div class="media" data-lightbox="${img(p, s.image)}" data-caption="${esc(s.title)}"><img src="${img(p, s.image)}" alt="${esc(s.title)}" loading="lazy"></div>`
+                    ? sectionMedia(s)
                     : (s.body ? `<p>${esc(s.body)}</p>` : "")}
                 ${s.points ? `<ul>${s.points.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
             </div>
@@ -99,7 +112,7 @@ function renderProject() {
 
     root.innerHTML = `
         <section class="p-hero">
-            <img src="${img(p, hero)}" alt="${esc(caps[0] || p.title)}">
+            ${media(img(p, hero), caps[0] || p.title, false)}
             <div class="p-title wrap">
                 <a class="back" href="index.html#work">← ALL WORK</a><br>
                 ${p.status ? `<span class="status">${esc(p.status)}</span>` : ""}
@@ -158,23 +171,28 @@ function initLightbox() {
 
     const box = document.createElement("div");
     box.className = "lightbox";
-    box.innerHTML = `<img alt=""><p></p>
+    box.innerHTML = `<img alt=""><video muted loop playsinline controls></video><p></p>
         <button class="lb-btn lb-prev" aria-label="이전">‹</button>
         <button class="lb-btn lb-next" aria-label="다음">›</button>`;
     document.body.appendChild(box);
 
     const view = box.querySelector("img");
+    const vid = box.querySelector("video");
     const cap = box.querySelector("p");
     let cur = 0;
 
     const show = (i) => {
         const list = items();
         cur = (i + list.length) % list.length;
-        view.src = list[cur].dataset.lightbox;
+        const src = list[cur].dataset.lightbox;
+        const v = isVideo(src);
+        view.hidden = v;
+        vid.hidden = !v;
+        if (v) { vid.src = src; vid.play(); } else { vid.pause(); view.src = src; }
         cap.textContent = list[cur].dataset.caption || "";
         box.classList.add("open");
     };
-    const close = () => box.classList.remove("open");
+    const close = () => { box.classList.remove("open"); vid.pause(); };
 
     document.addEventListener("click", (e) => {
         const t = e.target.closest("[data-lightbox]");
@@ -183,7 +201,7 @@ function initLightbox() {
     box.addEventListener("click", (e) => {
         if (e.target.classList.contains("lb-prev")) show(cur - 1);
         else if (e.target.classList.contains("lb-next")) show(cur + 1);
-        else close();
+        else if (e.target !== vid) close();
     });
     document.addEventListener("keydown", (e) => {
         if (!box.classList.contains("open")) return;

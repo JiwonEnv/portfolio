@@ -40,6 +40,11 @@
      - `video`: 유튜브 embed 주소
      - `grid: true`: 이미지 위주 작업용 타일 갤러리
    - 노션 링크는 `NOTION("<페이지 id>")` 헬퍼를 씁니다.
+   - 짧은 반복 영상(GIF 대신): `images/<id>/` 에 `.mp4` 로 넣고 `images` 나 `sections[].image` 에 파일 이름을 씁니다. 소리 없이 자동 반복 재생되고, 라이트박스에서도 재생됩니다.
+     - GIF는 MP4로 바꿔서 넣습니다 (보통 1/5~1/10 크기). ffmpeg가 없으면 `python -m pip install --user imageio-ffmpeg` 후 `imageio_ffmpeg.get_ffmpeg_exe()` 경로를 씁니다.
+     - 변환: `ffmpeg -i in.gif -movflags +faststart -pix_fmt yuv420p -c:v libx264 -crf 20 -an out.mp4`
+     - 파일 하나는 1MB 안팎으로 유지합니다. 길거나 큰 영상(턴테이블 등)은 유튜브에 올리고 `video` 에 embed 주소를 넣습니다.
+   - `sections[].image` 를 `["a.mp4", "b.mp4"]` 처럼 배열로 주면 나란히 놓입니다.
 4. 로컬에서 확인합니다: `python -m http.server 8765` 로 띄워서 데스크톱과 모바일 폭에서 메인 그리드, 상세 페이지, 이력 페이지를 봅니다. 콘솔 에러가 없어야 합니다.
 5. 사용자가 확인하면 커밋하고 `main` 에 푸시합니다.
 
